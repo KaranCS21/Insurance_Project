@@ -1,0 +1,48 @@
+table Parameter
+	lineageTag: 9eebd15f-f60e-4be8-90ae-324c0612261e
+
+	column Parameter
+		lineageTag: f58ced2b-801c-49ac-a9e7-8b414271275c
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: 69a4b5c2-6e0e-4722-b5b2-d1d936180779
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 739cfe3a-adaa-4301-a2fe-6cccb8495fd1
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Parameter = calculated
+		mode: import
+		source =
+				{
+				    ("BrokerName", NAMEOF('DimBroker'[BrokerName]), 0),
+				    ("EmployeeName", NAMEOF('DimEmployee'[EmployeeName]), 1)
+				}
+
+	annotation PBI_Id = 13d460aec4194b64bc7a54e4a793b9b4
+

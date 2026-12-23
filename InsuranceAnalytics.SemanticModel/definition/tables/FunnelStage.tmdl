@@ -1,0 +1,37 @@
+table FunnelStage
+	lineageTag: 92c65065-af67-44a4-b1ea-891f8d9f2e13
+
+	column Stage
+		lineageTag: 358ecb00-8a5c-4fa9-bc83-d88ee1f3959e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Stage]
+
+		annotation SummarizationSetBy = Automatic
+
+	column StageOrder
+		formatString: 0
+		lineageTag: b75a871e-ed82-4d1f-a507-2262e9bf2727
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [StageOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FunnelStage = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Stage", STRING,
+				    "StageOrder", INTEGER,
+				    {
+				        {"Total Quotes", 1},
+				        {"Underwriting", 2},
+				        {"Reached QSTB", 3},
+				        {"Bound", 4}
+				    }
+				)
+
+	annotation PBI_Id = 5a2a2ee553e347929246ab8230e50b6f
+

@@ -1,0 +1,192 @@
+table FactQualityReview
+	lineageTag: 2d1fc4d3-5f7d-4117-959a-1a5e14efbf27
+
+	measure 'Total Error' = CALCULATE(COUNTROWS(FactQualityReview), FactQualityReview[ErrorFound] = TRUE)
+		formatString: 0
+		lineageTag: 8308a200-e6be-40e8-a8e0-4c421e8df2dd
+
+	measure 'Error Rate' = DIVIDE([Total Error], COUNTROWS(FactQualityReview))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b0084db7-b4e9-490c-8099-97324c2c93c6
+
+	measure 'First-Time-Right %' =
+			DIVIDE(
+			    CALCULATE(COUNTROWS(FactQualityReview), FactQualityReview[FirstTimeRight] = True),
+			    CALCULATE(COUNTROWS(FactQualityReview), FactQualityReview[ReviewSequence] = 1)
+			)
+		lineageTag: 719d93f6-a3cf-47ed-96f5-92a888f348d8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Count_Review = COUNTROWS(FactQualityReview)
+		lineageTag: b73bb7ce-c9e6-4359-99c0-e4eb09e4be06
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'task measure' = CALCULATE(COUNTROWS(FactQualityReview), AND(FactQualityReview[ErrorResolved] = FALSE, FactQualityReview[ReviewSequence] = 1) )
+		formatString: 0
+		lineageTag: f5209013-fb6e-4098-a254-56dcdf977c75
+
+	measure 'Rework Rate' =
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS(FactQualityReview),
+			        FactQualityReview[ReworkRequired] = TRUE,
+			        FactQualityReview[ReviewSequence] = 1
+			    ),
+			    CALCULATE(COUNTROWS(FactQualityReview), FactQualityReview[ReviewSequence] = 1)
+			)
+		lineageTag: e0bfb001-c927-4d79-a26e-29b9d84db137
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Rework duration' = AVERAGE(FactQualityReview[ReworkDurationHours])
+		lineageTag: 58ff0e1f-3472-4952-8269-a45f32e5c679
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'FTR First-Review Successes' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(FactQualityReview[QuoteID]),
+			    FactQualityReview[FirstTimeRight] = TRUE(),
+			    FactQualityReview[ReviewSequence] = 1
+			)
+		formatString: 0
+		lineageTag: 62a2fea6-5d32-4c2f-8c11-1204ad58bfeb
+
+	column ReviewID
+		dataType: string
+		lineageTag: 964afe86-32c2-47b4-92d6-2465f1d81bc2
+		summarizeBy: none
+		sourceColumn: ReviewID
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuoteID
+		dataType: string
+		lineageTag: 397513c3-4347-4111-9513-c128245186be
+		summarizeBy: none
+		sourceColumn: QuoteID
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuotingAgentID
+		dataType: string
+		lineageTag: fc26b77a-4e3f-44d3-b828-6370d22285aa
+		summarizeBy: none
+		sourceColumn: QuotingAgentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReviewerID
+		dataType: string
+		lineageTag: b08b937e-cc95-484e-a5e5-bc52a56a1a0e
+		summarizeBy: none
+		sourceColumn: ReviewerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReviewDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c895c024-08f3-441e-a037-79c4eeef84f2
+		summarizeBy: none
+		sourceColumn: ReviewDate
+
+		variation Variation
+			isDefault
+			relationship: 177e017e-aa82-48fd-9d2e-fe19697ea8db
+			defaultHierarchy: LocalDateTable_e97d1a2e-9515-49fb-aca8-00c2a1bc7795.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ReviewSequence
+		dataType: int64
+		formatString: 0
+		lineageTag: c80d133b-e94f-4e1d-bfd4-50090fab5ee4
+		summarizeBy: sum
+		sourceColumn: ReviewSequence
+
+		annotation SummarizationSetBy = Automatic
+
+	column ErrorFound
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 06667bba-c51d-473e-a7ac-2cfb6e1205e1
+		summarizeBy: none
+		sourceColumn: ErrorFound
+
+		annotation SummarizationSetBy = Automatic
+
+	column ErrorCategoryID
+		dataType: string
+		lineageTag: b665183e-57f3-4a4c-9c41-613d48c77d83
+		summarizeBy: none
+		sourceColumn: ErrorCategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ErrorSeverity
+		dataType: string
+		lineageTag: 2a73c60b-b341-4a71-b546-2c2866ac70ba
+		summarizeBy: none
+		sourceColumn: ErrorSeverity
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReworkRequired
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5e2af165-2ac4-466e-a4c9-b9e559dca83a
+		summarizeBy: none
+		sourceColumn: ReworkRequired
+
+		annotation SummarizationSetBy = Automatic
+
+	column ErrorResolved
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 057e18f1-e4fa-49da-8b17-0535009389f0
+		summarizeBy: none
+		sourceColumn: ErrorResolved
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReworkDurationHours
+		dataType: double
+		lineageTag: d13c2902-58d7-4359-91de-3655a0ffb311
+		summarizeBy: sum
+		sourceColumn: ReworkDurationHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FirstTimeRight
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a8a60f83-4e30-4bf6-a97b-451ffafb497e
+		summarizeBy: none
+		sourceColumn: FirstTimeRight
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactQualityReview = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\DELL\OneDrive\Desktop\Insurnace Analytics Project\insurance_pbi_dataset\FactQualityReview.csv"), [Delimiter = ",", Columns = 13, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"ReviewID", type text}, {"QuoteID", type text}, {"QuotingAgentID", type text}, {"ReviewerID", type text}, {"ReviewDate", type date}, {"ReviewSequence", Int64.Type}, {"ErrorFound", type logical}, {"ErrorCategoryID", type text}, {"ErrorSeverity", type text}, {"ReworkRequired", type logical}, {"ErrorResolved", type logical}, {"ReworkDurationHours", type number}, {"FirstTimeRight", type logical}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Changed column type",{{"ErrorCategoryID", Text.Trim, type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Trimmed Text","","Unassigned",Replacer.ReplaceValue,{"ReviewerID"})
+				in
+				    #"Replaced Value"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

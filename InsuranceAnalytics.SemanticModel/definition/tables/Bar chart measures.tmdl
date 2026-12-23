@@ -1,0 +1,61 @@
+table 'Bar chart measures'
+	lineageTag: 850415a4-e2b2-4949-8142-24aaa9dd1d4c
+
+	measure 'Premium Delta %' = ```
+			
+			VAR _Delta = [Total Premium Current 12M] - [Total Premium Previous 12M]
+			VAR _PctChange = DIVIDE(_Delta, [Total Premium Previous 12M], 0)
+			VAR _Sign = 
+			    SWITCH(
+			        TRUE(),
+			        _Delta > 0, "+",
+			        _Delta < 0, "-",
+			        ""
+			    )
+			RETURN
+			_Sign & FORMAT(ABS(_PctChange), "0.0%")
+			```
+		lineageTag: f2a346ed-502c-4ac0-a413-f57f0ab7090e
+
+	measure 'Premium Label' =
+			
+			var _change = [Premium Delta %]
+			var _sign =
+			SWITCH(TRUE(),
+			_change>0,"+",
+			-_change<0,"-",
+			""
+			)
+			RETURN
+			_sign
+		formatString: 0
+		lineageTag: 974f57c8-a996-4e14-a218-71490daef0d1
+
+	measure 'Premium Delta Color' = ```
+			
+			VAR _Delta = [Total Premium Current 12M] - [Total Premium Previous 12M]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    _Delta > 0, "#16A34A", 
+			    _Delta < 0, "#DC2626",  
+			    "#64748B"              
+			)
+			```
+		lineageTag: 3c8d2017-226c-4ae9-a2fe-5d7a57f46767
+
+	column Column
+		formatString: 0
+		lineageTag: 144dedc1-6903-4a10-aa65-0f86f85d9c29
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Bar chart measures' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = d9a1c1139d954303a4fda64362963a1d
+

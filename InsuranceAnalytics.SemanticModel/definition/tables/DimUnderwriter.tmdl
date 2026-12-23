@@ -1,0 +1,91 @@
+table DimUnderwriter
+	lineageTag: a4c3817c-e122-4dad-94a0-27af2c494d79
+
+	measure 'Underwriting Quotes' =
+			
+			DISTINCTCOUNT(FactUnderwriting[QuoteID])
+		formatString: 0
+		lineageTag: 849c590a-00c8-4533-809c-2c348de256ea
+
+	column EmployeeID
+		dataType: string
+		lineageTag: 99adcae1-a8df-4be7-9f7d-e0e1a6117e1d
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeName
+		dataType: string
+		lineageTag: 88cd3b46-3476-4158-a609-3041c72740f8
+		summarizeBy: none
+		sourceColumn: EmployeeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Role
+		dataType: string
+		lineageTag: e7f0a854-0cbb-408a-9ed4-2f463734d423
+		summarizeBy: none
+		sourceColumn: Role
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		dataType: string
+		lineageTag: 04219b0e-40f5-4f08-b06f-45592e8e8a7a
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		lineageTag: 65a05bea-53ce-4337-b3da-7b29ec55a3ac
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column JoiningDate
+		dataType: string
+		lineageTag: 6abbcd7d-f81b-4615-af35-95c2763258d2
+		summarizeBy: none
+		sourceColumn: JoiningDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExperienceLevel
+		dataType: string
+		lineageTag: 353ccede-4b6a-4c0c-b5dd-9e0a1c51f862
+		summarizeBy: none
+		sourceColumn: ExperienceLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActiveStatus
+		dataType: string
+		lineageTag: 91a4f107-1d5d-438b-a299-b6a552cfa7b3
+		summarizeBy: none
+		sourceColumn: ActiveStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: 5379bfcf-a3d9-4971-ac9b-ab7b31820b5b
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimUnderwriter = m
+		mode: import
+		source =
+				let
+				  Source = DimEmployee
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+

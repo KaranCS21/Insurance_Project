@@ -1,0 +1,209 @@
+table FactUnderwriting
+	lineageTag: 6ff8e4a2-bb23-4571-8db0-4e727bb24fc4
+
+	measure 'Referral Rate' =
+			DIVIDE(
+			    CALCULATE(COUNTROWS(FactUnderwriting), FactUnderwriting[ReferredToAustraliaFlag] = True),
+			    COUNTROWS(FactUnderwriting)
+			)
+		lineageTag: 392f1f5e-f59b-46d8-8662-4088f7661b19
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Premium' = SUM(FactUnderwriting[Premium])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: c2407d6e-4672-4b28-9a72-c4b34ccf4053
+
+	measure 'Reached Underwriting' =
+			
+			DISTINCTCOUNT(FactUnderwriting[QuoteID])
+		formatString: 0
+		lineageTag: 03e7ef98-5939-4e5c-a0b0-e1758db4979e
+
+	column UnderwritingID
+		dataType: string
+		lineageTag: f3a13576-a9eb-40e5-9524-feef5f10f3f2
+		summarizeBy: none
+		sourceColumn: UnderwritingID
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuoteID
+		dataType: string
+		lineageTag: 7c6347ac-596e-4fd2-a978-2d1075c5854a
+		summarizeBy: none
+		sourceColumn: QuoteID
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnderwriterID
+		dataType: string
+		lineageTag: 45c7d11c-30c3-4c29-8740-15207dce5328
+		summarizeBy: none
+		sourceColumn: UnderwriterID
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnderwritingDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9b255110-0263-454a-85a7-c4277895628d
+		summarizeBy: none
+		sourceColumn: UnderwritingDate
+
+		variation Variation
+			isDefault
+			relationship: ae9f13a9-631b-423c-9f28-7a41ea735474
+			defaultHierarchy: LocalDateTable_145f5f9b-881a-437c-b13d-2f474bb0a5e6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RiskScore
+		dataType: double
+		lineageTag: 77c61bfb-15e2-4b56-a138-e90661c7d315
+		summarizeBy: sum
+		sourceColumn: RiskScore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Premium
+		dataType: double
+		lineageTag: 6217a20e-9f15-409c-8888-6642acd858be
+		summarizeBy: sum
+		sourceColumn: Premium
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PremiumRange
+		dataType: string
+		lineageTag: f721b90a-8ede-4fe8-9e44-c5c8c2895154
+		summarizeBy: none
+		sourceColumn: PremiumRange
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnderwritingDecision
+		dataType: string
+		lineageTag: ab54f927-f2b8-42aa-8e89-c635eed89c1f
+		summarizeBy: none
+		sourceColumn: UnderwritingDecision
+
+		annotation SummarizationSetBy = Automatic
+
+	column IndiaEligibleFlag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a4b4ade9-3eed-4480-bf16-e5a1d5eab73e
+		summarizeBy: none
+		sourceColumn: IndiaEligibleFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReferredToAustraliaFlag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 30f987a6-1757-421d-81ec-b5281f5fb23c
+		summarizeBy: none
+		sourceColumn: ReferredToAustraliaFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReferralReasonID
+		dataType: string
+		lineageTag: 4f4534de-ebff-4fa3-abff-3b6d0432a4b9
+		summarizeBy: none
+		sourceColumn: ReferralReasonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column AustralianUnderwriterDecision
+		dataType: string
+		lineageTag: eb02495f-550c-4261-baf1-68f78c286659
+		summarizeBy: none
+		sourceColumn: AustralianUnderwriterDecision
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReferralTurnaroundHours
+		dataType: double
+		lineageTag: a5b8408f-f54b-4a10-b593-d05da0c68e24
+		summarizeBy: sum
+		sourceColumn: ReferralTurnaroundHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnderwritingTurnaroundHours
+		dataType: double
+		lineageTag: c39bcb43-5ac1-4343-b157-1dee18b315ef
+		summarizeBy: sum
+		sourceColumn: UnderwritingTurnaroundHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QSTBDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c1f289e2-4fa0-4a6c-b98c-069189cfc71d
+		summarizeBy: none
+		sourceColumn: QSTBDate
+
+		variation Variation
+			isDefault
+			relationship: ce1445f2-32cd-4063-8d18-497d4ff07623
+			defaultHierarchy: LocalDateTable_5e6a3161-7cc6-4871-9517-395b80f36839.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FinalPremium
+		dataType: double
+		lineageTag: 95058920-c631-4457-9b2f-e3de6e5f6fce
+		summarizeBy: sum
+		sourceColumn: FinalPremium
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QuoteValidityDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c83e39d-9141-4e18-aab5-3b76ef96a8c4
+		summarizeBy: sum
+		sourceColumn: QuoteValidityDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommunicationStatus
+		dataType: string
+		lineageTag: 1bd0923c-c659-4a4b-8dbb-b84b5a452fed
+		summarizeBy: none
+		sourceColumn: CommunicationStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactUnderwriting = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\DELL\OneDrive\Desktop\Insurnace Analytics Project\insurance_pbi_dataset\FactUnderwriting.csv"), [Delimiter = ",", Columns = 18, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"UnderwritingID", type text}, {"QuoteID", type text}, {"UnderwriterID", type text}, {"UnderwritingDate", type date}, {"RiskScore", type number}, {"Premium", type number}, {"PremiumRange", type text}, {"UnderwritingDecision", type text}, {"IndiaEligibleFlag", type logical}, {"ReferredToAustraliaFlag", type logical}, {"ReferralReasonID", type text}, {"AustralianUnderwriterDecision", type text}, {"ReferralTurnaroundHours", type number}, {"UnderwritingTurnaroundHours", type number}, {"QSTBDate", type date}, {"FinalPremium", type number}, {"QuoteValidityDays", Int64.Type}, {"CommunicationStatus", type text}})
+				in
+				    #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

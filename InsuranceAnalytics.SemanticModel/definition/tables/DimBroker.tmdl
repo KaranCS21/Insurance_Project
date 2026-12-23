@@ -1,0 +1,129 @@
+table DimBroker
+	lineageTag: 6f0bedc7-b391-4ece-b157-a470f72c35be
+
+	measure 'Top 10 Broker Share %' = ```
+			
+			VAR _Top10Quotes = 
+			    CALCULATE (
+			        [Total Quotes],
+			        KEEPFILTERS (
+			            TOPN (
+			                10,
+			                ALL ( DimBroker[BrokerName] ),
+			                [Total Quotes],
+			                DESC
+			            )
+			        )
+			    )
+			RETURN
+			    DIVIDE ( _Top10Quotes, CALCULATE ( [Total Quotes], ALL ( DimBroker ) ) )
+			```
+		lineageTag: 3a3f5e29-4128-4663-9da8-25cafbd5a1e4
+
+	measure title1 = IF([Total Quotes]>[Total Quote LY],"Quote Volumn increased "&[Total Quotes YoY],"Quote Volumn dreaserd " &[Total Quotes YoY])
+		lineageTag: 52d2b5d3-f0fc-49ea-952c-5e7010f2a3c9
+
+	column BrokerID
+		dataType: string
+		lineageTag: c0bdf9eb-eec5-4026-90d7-52fb3579ef34
+		summarizeBy: none
+		sourceColumn: BrokerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BrokerName
+		dataType: string
+		lineageTag: 707f9c89-0483-4d9f-b741-90496bd94b3e
+		summarizeBy: none
+		sourceColumn: BrokerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 120979a7-8f68-402c-a21e-a9a6fd69de46
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 067b6b59-8e41-4f14-a465-cf9d87a03517
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column BrokerType
+		dataType: string
+		lineageTag: a4abe712-aad4-4886-aef7-ebb8d984eab6
+		summarizeBy: none
+		sourceColumn: BrokerType
+
+		annotation SummarizationSetBy = Automatic
+
+	column BrokerSize
+		dataType: string
+		lineageTag: 651e60b8-1b04-4314-a2a1-7abee7b8ae7b
+		summarizeBy: none
+		sourceColumn: BrokerSize
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActiveStatus
+		dataType: string
+		lineageTag: 6f03949b-8fb2-42f0-b74b-027592f056e0
+		summarizeBy: none
+		sourceColumn: ActiveStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column TypicalMonthlyVolume
+		dataType: int64
+		formatString: 0
+		lineageTag: adc263fc-48e8-40d5-8a8a-51fbe6496ab5
+		summarizeBy: sum
+		sourceColumn: TypicalMonthlyVolume
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Broker Top 10 Group' = ```
+			
+			VAR _BrokerRank = 
+			    RANKX ( 
+			        ALL ( DimBroker ), 
+			        CALCULATE ( [Total Quotes]), 
+			        , 
+			        DESC, 
+			        Dense 
+			    )
+			RETURN
+			    IF ( 
+			        _BrokerRank <= 10, 
+			        DimBroker[BrokerName], 
+			        "Other Brokers" 
+			    )
+			```
+		lineageTag: a709f93d-91a0-4e70-8b97-90c8fe432526
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimBroker = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\DELL\OneDrive\Desktop\Insurnace Analytics Project\insurance_pbi_dataset\DimBroker.csv"), [Delimiter = ",", Columns = 8, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"BrokerID", type text}, {"BrokerName", type text}, {"State", type text}, {"City", type text}, {"BrokerType", type text}, {"BrokerSize", type text}, {"ActiveStatus", type text}, {"TypicalMonthlyVolume", Int64.Type}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Changed column type",{{"BrokerName", Text.Trim, type text}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Trimmed Text",{{"BrokerName", Text.Proper, type text}}),
+				    #"Uppercased Text" = Table.TransformColumns(#"Capitalized Each Word",{{"State", Text.Upper, type text}})
+				in
+				    #"Uppercased Text"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

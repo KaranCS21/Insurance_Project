@@ -1,0 +1,33 @@
+table DimReferralReason
+	lineageTag: e89e07e1-8756-4f9d-9c00-c41ea9078c32
+
+	column ReferralReasonID
+		dataType: string
+		lineageTag: a0facf21-db88-4b00-b5b9-a5bdec4063dd
+		summarizeBy: none
+		sourceColumn: ReferralReasonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReferralReasonName
+		dataType: string
+		lineageTag: 3eb5d94c-8fca-48d2-b810-c88dfbeaf42d
+		summarizeBy: none
+		sourceColumn: ReferralReasonName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimReferralReason = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\DELL\OneDrive\Desktop\Insurnace Analytics Project\insurance_pbi_dataset\DimReferralReason.csv"), [Delimiter = ",", Columns = 2, QuoteStyle = QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ReferralReasonID", type text}, {"ReferralReasonName", type text}})
+				in
+				  #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

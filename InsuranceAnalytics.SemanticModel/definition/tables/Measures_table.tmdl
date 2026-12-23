@@ -1,0 +1,602 @@
+table Measures_table
+	lineageTag: bd39f6ea-c46b-4d1e-99c9-8988c30b59ce
+
+	measure 'Reached QSTB' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(FactUnderwriting[QuoteID]),
+			    NOT ISBLANK(FactUnderwriting[QSTBDate])
+			)
+		formatString: 0
+		lineageTag: 75cbb3f0-6a53-4ea9-bf76-6909f0b07d23
+
+	measure 'Funnel Value' =
+			
+			SWITCH(
+			    SELECTEDVALUE(FunnelStage[Stage]),
+			    "Total Quotes", [Total Quotes],
+			    "Underwriting", [Reached Underwriting],
+			    "Reached QSTB", [Reached QSTB],
+			    "Bound", [Total Bound Policies],
+			    BLANK()
+			)
+		formatString: 0
+		lineageTag: 8a8921d1-13d7-43e5-b7b1-05dff228a32f
+
+	measure 'Residential %' =
+			
+			DIVIDE(
+			    [Residential],
+			    [Total Quotes]
+			)
+		lineageTag: 38dd70d4-2d7d-418a-bea1-48f03842a870
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Commercial %' =
+			
+			DIVIDE(
+			    [Commercial],
+			    [Total Quotes]
+			)
+		lineageTag: a6e47741-db9a-4dc6-be29-be78e917cfd2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Quote LY' = CALCULATE([Total Quotes], PREVIOUSYEAR(DimDate[Date]))
+		formatString: 0
+		lineageTag: 9a8e0ddb-2ce9-4f3f-b1f3-3d8f7a038ba1
+
+	measure 'Total Quotes YoY' =
+			
+			DIVIDE(
+			    [Total Quotes Current 12M] - [Total Quotes Previous 12M],
+			    [Total Quotes Previous 12M]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a2804fc2-ab1e-4afb-98ae-44b36d48f88c
+
+	measure 'Total Premium YoY' =
+			
+			DIVIDE(
+			    [Total Premium Current 12M]
+			        - [Total Premium Previous 12M],
+			    [Total Premium Previous 12M]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 137d9ae8-45f7-461e-9ff1-39ba67b6d7b8
+
+	measure 'Total Bound Policies YoY' =
+			
+			DIVIDE(
+			    [Total Bound Policies Current 12M]
+			        - [Total Bound Policies Previous 12M],
+			    [Total Bound Policies Previous 12M]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 74ee0589-2587-424a-885a-6eecc6ff0381
+
+	measure 'Binding Rate Change pp' =
+			
+			(
+			    [Binding Rate Current 12M]
+			        - [Binding Rate Previous 12M]
+			) * 100
+		formatString: 0.00
+		lineageTag: c5c297b6-9cdc-4e51-a2ad-67cef19cc6cb
+
+	measure 'Referral Rate Change pp' =
+			
+			(
+			    [Referral Rate Current 12M]
+			        - [Referral Rate Previous 12M]
+			) * 100
+		formatString: 0.00
+		lineageTag: f077104e-b7d4-4e09-8476-04d152424480
+
+	measure 'First-Time-Right Change pp' =
+			
+			(
+			    [First-Time-Right Current 12M]
+			        - [First-Time-Right Previous 12M]
+			) * 100
+		formatString: 0.00
+		lineageTag: ba656da1-79df-467d-938a-e55db5f61a86
+
+	measure 'FTR TRUE After First Review' =
+			
+			CALCULATE(
+			    COUNTROWS(FactQualityReview),
+			    FactQualityReview[FirstTimeRight] = TRUE(),
+			    FactQualityReview[ReviewSequence] > 1
+			)
+		formatString: 0
+		lineageTag: bc536fe2-9a75-4629-907a-38cf07346c45
+
+	measure 'Total Quotes Growth Label' =
+			
+			VAR Growth = [Total Quotes YoY]
+			RETURN
+			    IF(
+			        ISBLANK(Growth),
+			        BLANK(),
+			        SWITCH(
+			            TRUE(),
+			            Growth > 0,
+			                UNICHAR(9650) & " " & FORMAT(Growth, "0.0%"),
+			            Growth < 0,
+			                UNICHAR(9660) & " " & FORMAT(ABS(Growth), "0.0%"),
+			            "0.0%"
+			        )
+			    )
+		lineageTag: 351aca4b-32f8-4d78-9fe1-05e8026513f6
+
+	measure 'Total Quotes Growth Color' =
+			
+			VAR Growth = [Total Quotes YoY]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(Growth), "#64748B",
+			        Growth > 0, "#1B7A4D",
+			        Growth < 0, "#B3261E",
+			        "#64748B"
+			    )
+		lineageTag: 2d921feb-81f4-471a-b510-a29edf12b910
+
+	measure 'Total Quotes Label' =
+			
+			IF(
+			    ISBLANK([Total Quotes Previous 12M]),
+			    BLANK(),
+			    "vs. Year 1: "
+			        & FORMAT(
+			            DIVIDE([Total Quotes Previous 12M], 1000),
+			            "0.0"
+			        )
+			        & "K"
+			)
+		lineageTag: 4f694d3d-7c3c-43f6-ab34-b022876767ff
+
+	measure 'Binding Rate Delta Label' =
+			
+			VAR Delta = [Binding Rate Change pp]
+			RETURN
+			IF(
+			    ISBLANK(Delta),
+			    BLANK(),
+			    FORMAT(Delta, "0.0") & " pp"
+			)
+		lineageTag: 3cc0db09-21ab-4830-af10-9cf49c352266
+
+	measure 'Binding Rate Label' =
+			
+			"vs. Year 1: "
+			    & FORMAT([Binding Rate Previous 12M], "0.0%")
+		lineageTag: 484855f9-4eb3-4019-b0fc-8cef5f29a82d
+
+	measure 'Binding Rate' =
+			DIVIDE(
+			    [Total Bound Policies],
+			    [Total Quotes]
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 18cb4a69-c662-43b0-9779-f54c7d24d80c
+
+	measure 'Total Premium Growth Label' =
+			
+			VAR Delta = [Total Premium YoY]
+			RETURN
+			IF(
+			    ISBLANK(Delta),
+			    BLANK(),
+			    IF(
+			        Delta >= 0,
+			        UNICHAR(9650) & " " & FORMAT(Delta, "0.0%"),
+			        UNICHAR(9660) & " " & FORMAT(ABS(Delta), "0.0%")
+			    )
+			)
+		lineageTag: 5a27aa70-10d9-4165-b3af-9843d735993a
+
+	measure 'Total Premium Delta Color' =
+			
+			VAR Delta = [Total Premium YoY]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    Delta > 0, "#1B7A4D",
+			    Delta < 0, "#B3261E",
+			    "#64748B"
+			)
+		lineageTag: b111da5f-eea2-4a4b-8cb0-311c398a7e8d
+
+	measure 'Total Bound Policies Delta Label' =
+			
+			VAR Delta = [Total Bound Policies YoY]
+			RETURN
+			IF(
+			    ISBLANK(Delta),
+			    BLANK(),
+			    IF(
+			        Delta >= 0,
+			        UNICHAR(9650) & " " & FORMAT(Delta, "0.0%"),
+			        UNICHAR(9660) & " " & FORMAT(ABS(Delta), "0.0%")
+			    )
+			)
+		lineageTag: fbc6f551-cc8f-4080-96ce-459c2bce158c
+
+	measure 'Referral Rate Label' =
+			
+			"vs. Year 1: "
+			    & FORMAT([Referral Rate Previous 12M], "0.0%")
+		lineageTag: 3269f79f-04b1-4b77-b0ff-da995fe4097d
+
+	measure 'Total Bound Policies Label' =
+			
+			IF(
+			    ISBLANK([Total Bound Policies]),
+			    BLANK(),
+			    "vs. Year 1: "
+			        & FORMAT(
+			            DIVIDE([Total Bound Policies Previous 12M], 1000),"0.0")
+			        & "K"
+			)
+		lineageTag: 3a3d2f85-820f-4076-881a-a331a2475835
+
+	measure 'Referral Rate Delta Label' = ```
+			
+			VAR _Delta = [Referral Rate Change pp]
+			VAR _Sign = 
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_Delta), "",
+			        _Delta > 0, "+",
+			        _Delta < 0, "-",
+			        ""
+			    )
+			RETURN
+			_Sign & FORMAT(ABS(_Delta), "0.0") & " pp"
+			```
+		lineageTag: 1fea7200-2306-4d30-ab22-e977a3be1865
+
+	measure 'FTR Delta Label' =
+			
+			FORMAT([First-Time-Right Change pp], "0.0") & " pp"
+		lineageTag: 619186ce-1bc4-4d29-bff4-82a3429bc04e
+
+	measure 'Broker Premium Rank' =
+			
+			RANKX(
+			    ALLSELECTED(DimBroker[BrokerName]),
+			    [Total Premium],
+			    ,
+			    DESC,
+			    DENSE
+			)
+		formatString: 0
+		lineageTag: 0c42c858-1646-4435-bdf7-a3730c6d83f0
+
+	measure 'Broker Premium Bar Color' =
+			
+			IF(
+			    [Broker Premium Rank] = 1,
+			    "#B8860B",
+			    "#3E5C76"
+			)
+		lineageTag: 22eec0cf-999e-4fed-8f34-287e45c161c7
+
+	measure 'Total Quotes Current 12M' =
+			
+			CALCULATE(
+			    [Total Quotes],
+			    DATESINPERIOD(DimDate[Date], MAX(DimDate[Date]), -12, MONTH)
+			)
+		formatString: 0
+		lineageTag: 60783135-ac23-4f07-a68d-157e4e3d560d
+
+	measure tem_measure = MAX(DimDate[Date])
+		formatString: General Date
+		lineageTag: 8ae52d9d-a0af-437a-9ac8-6f60ae905c98
+
+	measure temp_Measure2 = EDATE(MAX(DimDate[Date]), -12)
+		formatString: General Date
+		lineageTag: 7b7057de-119a-4af2-b77b-f76d106ed7c5
+
+	measure 'var min_date' = ```
+			EDATE(MAX(DimDate[Date]), -12)
+			
+			Total Quotes Previous 12M = 
+			 DATESINPERIOD(
+			        DimDate[Date],
+			        min_date,
+			        -12,
+			        MONTH
+			    )
+			```
+		lineageTag: 71f3a213-fe87-46ac-b5d8-0456dd3a46f0
+
+	measure 'Total Quotes Previous 12M' =
+			
+			CALCULATE(
+			    [Total Quotes],
+			    DATEADD(
+			        DATESINPERIOD(DimDate[Date], MAX(DimDate[Date]), -12, MONTH),
+			        -1,
+			        YEAR
+			    )
+			)
+		formatString: 0
+		lineageTag: 52ed91e2-06cd-4008-bb52-92a15778e7ab
+
+	measure 'Binding Rate Current 12M' =
+			
+			CALCULATE(
+			    [Binding Rate],
+			    DATESINPERIOD(DimDate[Date], MAX(DimDate[Date]), -12, MONTH)
+			)
+		lineageTag: bac9ba6f-09c4-42e5-99ae-79956708fb9c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Binding Rate Previous 12M' =
+			
+			CALCULATE(
+			    [Binding Rate],
+			    DATEADD(
+			        DATESINPERIOD(DimDate[Date], MAX(DimDate[Date]), -12, MONTH),
+			        -1,
+			        YEAR
+			    )
+			)
+		lineageTag: ccc9ba94-9eec-4756-a3ae-0223cbe6ab56
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Premium Current 12M' =
+			
+			CALCULATE(
+			    [Total Premium],
+			    DATESINPERIOD(DimDate[Date], MAX(DimDate[Date]), -12, MONTH)
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 4eb60b47-8343-45e4-a234-d3e4d7ce0ff1
+
+	measure 'Total Premium Previous 12M' =
+			
+			CALCULATE(
+			    [Total Premium],
+			    DATEADD(
+			        DATESINPERIOD(DimDate[Date], MAX(DimDate[Date]), -12, MONTH),
+			        -1,
+			        YEAR
+			    )
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 31a52570-c39c-48f8-8c02-c21fa6fa7ef7
+
+	measure 'Total Bound Policies Current 12M' =
+			
+			CALCULATE(
+			    [Total Bound Policies],
+			    DATESINPERIOD(DimDate[Date], MAX(DimDate[Date]), -12, MONTH)
+			)
+		formatString: 0.0
+		lineageTag: cc75de1b-210c-4d02-908a-2189eb303100
+
+	measure 'Total Bound Policies Previous 12M' =
+			
+			CALCULATE(
+			    [Total Bound Policies],
+			    DATEADD(
+			        DATESINPERIOD(DimDate[Date], MAX(DimDate[Date]), -12, MONTH),
+			        -1,
+			        YEAR
+			    )
+			)
+		formatString: 0.0
+		lineageTag: 8c12019a-07f2-44b2-b8ea-dc742ef27dbd
+
+	measure 'Referral Rate Current 12M' =
+			
+			CALCULATE(
+			    [Referral Rate],
+			    DATESINPERIOD(DimDate[Date], MAX(DimDate[Date]), -12, MONTH)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 994d0d56-d96a-44ef-a63b-2400a34bb701
+
+	measure 'Referral Rate Previous 12M' =
+			
+			CALCULATE(
+			    [Referral Rate],
+			    DATEADD(
+			        DATESINPERIOD(DimDate[Date], MAX(DimDate[Date]), -12, MONTH),
+			        -1,
+			        YEAR
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f599d373-f9c0-49e3-8c16-13228f4df62c
+
+	measure 'First-Time-Right Current 12M' =
+			
+			CALCULATE(
+			    [First-Time-Right %],
+			    DATESINPERIOD(DimDate[Date], MAX(DimDate[Date]), -12, MONTH)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 73bab965-374b-4480-a940-859e57704d22
+
+	measure 'First-Time-Right Previous 12M' =
+			
+			CALCULATE(
+			    [First-Time-Right %],
+			    DATEADD(
+			        DATESINPERIOD(DimDate[Date], MAX(DimDate[Date]), -12, MONTH),
+			        -1,
+			        YEAR
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 995b4a77-b52b-4fa5-8e41-cb419b3849c0
+
+	measure LastDateTable = LASTDATE(DimDate[Date])
+		formatString: General Date
+		lineageTag: 6efd24e9-ef55-43f2-bc64-1dd647fa7d45
+
+	measure 'First-Time-Right label' =
+			
+			"vs. Year 1: "
+			    & FORMAT([First-Time-Right Previous 12M], "0.0%")
+		lineageTag: f23e7664-2d4a-4ca0-a053-0602459d4f1f
+
+	measure 'Status Background Color' =
+			
+			SWITCH(
+			    SELECTEDVALUE(FactQuote[QuoteStatus]),
+			    "Bound",       "#DCFCE7",   // Mint Green
+			    "Pending",     "#FEF3C7",   // Soft Amber
+			    "In Progress", "#FEF3C7",   // Soft Amber
+			    "Lost",        "#FFE4E6",   // Soft Rose
+			    "#F1F5F9"
+			)
+		lineageTag: 0d8734bc-d101-4d48-bdd3-097c1b4e8b03
+
+	measure 'Status Font Color' =
+			
+			SWITCH(
+			    SELECTEDVALUE(FactQuote[QuoteStatus]),
+			    "Bound",       "#166534",   // Dark Green
+			    "Pending",     "#92400E",   // Dark Amber
+			    "In Progress", "#92400E",   // Dark Amber
+			    "Lost",        "#9F1239",   // Dark Red
+			    "#334155"
+			)
+		lineageTag: f454cc09-81e1-411a-949e-83b540d911a9
+
+	measure 'Referral Count' =
+			
+			CALCULATE(
+			    COUNTROWS(FactQuote),
+			    NOT(ISBLANK(DimReferralReason[ReferralReasonID])) // or DimReferralReason[ReferralReason] <> BLANK()
+			)
+		formatString: 0
+		lineageTag: 9bc4e86e-09d3-4e82-9370-821d46eeadae
+
+	measure 'Referral Bar Label' = ```
+			
+			VAR _TotalAllReferrals = 
+			    CALCULATE(
+			        [Referral Count], 
+			        REMOVEFILTERS(DimReferralReason)
+			    )
+			VAR _ShareOfAll = 
+			    DIVIDE([Referral Count], _TotalAllReferrals)
+			RETURN
+			    FORMAT([Referral Count], "#,##0") & " (" & FORMAT(_ShareOfAll, "0.0%") & ")"
+			```
+		lineageTag: a1804d48-0236-4034-8524-91c6db58c1a2
+
+	measure 'Top Referral Reason Bar Color' = ```
+			
+			VAR _Rank = 
+			    RANKX(
+			        ALLSELECTED(DimReferralReason[ReferralReasonName]), 
+			        [Referral Count], 
+			        , 
+			        DESC, 
+			        DENSE
+			    )
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        _Rank = 1, "#B8860B", // Accent gold for top bottleneck
+			        "#2C4D6F"            // Theme navy for ranks 2–5
+			    )
+			```
+		lineageTag: cd3be7e3-ecb0-4472-88b8-4471154a068c
+
+	measure 'Recent Activity Rank' =
+			
+			VAR _CurrentQuote = SELECTEDVALUE(FactQuote[QuoteID])
+			RETURN
+			IF(
+			    ISINSCOPE(FactQuote[QuoteID]),
+			    COUNTROWS(
+			        FILTER(
+			            ALLSELECTED(FactQuote[QuoteID]),
+			            FactQuote[QuoteID] >= _CurrentQuote
+			        )
+			    )
+			)
+		formatString: 0
+		lineageTag: 25153afd-83c0-4b46-86f4-a7d33e8c7444
+
+	measure 'Total Premium Delta Label' =
+			
+			VAR _PriorPremium = [Total Premium Previous 12M]
+			RETURN
+			"vs. Year 1: " & FORMAT(DIVIDE(_PriorPremium, 1e6), "$#,##0.0") & "M"
+		lineageTag: a02cbbc4-5727-4399-8d8c-01823ad8ecf7
+
+	measure 'Binding Rate Delta Color' = ```
+			
+			VAR _Delta = [Binding Rate Change pp]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_Delta), "#64748B",
+			    _Delta > 0, "#16A34A",   
+			    _Delta < 0, "#DC2626",  
+			    "#64748B"            
+			)
+			```
+		lineageTag: 714f5ccb-8a58-47e2-a082-78c50442d04a
+
+	measure 'Referral Rate Delta Color' =
+			
+			VAR _Delta = [Referral Rate Change pp]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_Delta), "#64748B",
+			    ABS(_Delta) < 1, "#64748B",   -- Neutral Slate Grey for flat movement (< 1 pp)
+			    _Delta > 0, "#DC2626",        -- Red (Referrals went up = unfavorable)
+			    _Delta < 0, "#16A34A"         -- Green (Referrals went down = favorable)
+			)
+		lineageTag: 88ed3704-db22-4c61-9b2e-6ddbe2cdc47e
+
+	measure 'FTR Delta Color' =
+			
+			VAR _Delta = [First-Time-Right Change pp]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_Delta), "#64748B",
+			    ABS(_Delta) < 1, "#64748B",   -- Neutral Slate Grey for flat movement (< 1 pp)
+			    _Delta > 0, "#16A34A",        -- Green (Quality improved = favorable)
+			    _Delta < 0, "#DC2626"         -- Red (Quality dropped = unfavorable)
+			)
+		lineageTag: f9d6bcec-6260-4fe0-b66a-33d72cad3028
+
+	measure 'Total lost Polices' = CALCULATE([Total Quotes], DimStatus[StatusCategory] = "Lost")
+		formatString: 0
+		lineageTag: ea0b4b75-214d-4573-89ae-ddc6c2434a50
+
+	measure 'Total Pending Polices' = CALCULATE([Total Quotes], DimStatus[StatusCategory] = "Pending")
+		formatString: 0
+		lineageTag: 0dceb6da-acfa-4de5-b993-7ac4ac99ba7e
+
+	partition Measures_table = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				  #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

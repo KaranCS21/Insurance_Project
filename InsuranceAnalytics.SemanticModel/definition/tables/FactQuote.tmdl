@@ -1,0 +1,345 @@
+table FactQuote
+	lineageTag: 23ea90c5-b3e6-4186-bdca-911c99bebc0a
+
+	measure 'Total Quotes' = DISTINCTCOUNT(FactQuote[QuoteID])
+		formatString: 0
+		lineageTag: e8303059-3701-47ea-8178-7be97a892b0a
+
+	measure Overall_premium = SUM(FactUnderwriting[Premium])
+		lineageTag: 29441a33-a82e-47d9-9783-6c5fc179c10f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Count_qoute = COUNT(FactQuote[QuoteID])
+		formatString: 0
+		lineageTag: a6f00615-0b9e-4b5e-8705-2e1b3b65e262
+
+	column QuoteID
+		dataType: string
+		lineageTag: fabdc087-dcf2-47d0-90fd-fbf11728143a
+		summarizeBy: none
+		sourceColumn: QuoteID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReceivedDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fd40f88-c5e6-483d-8a34-c5244aa2524b
+		summarizeBy: none
+		sourceColumn: ReceivedDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReceivedDateTime
+		dataType: string
+		lineageTag: 51684998-e798-4737-a52d-acf8b1f872ca
+		summarizeBy: none
+		sourceColumn: ReceivedDateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column BrokerID
+		dataType: string
+		lineageTag: 5c92b561-a7f4-46e0-8a68-c3a27c76ffeb
+		summarizeBy: none
+		sourceColumn: BrokerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuotingAgentID
+		dataType: string
+		lineageTag: d9f02a70-db5b-4a0b-a95f-4a23fca4732f
+		summarizeBy: none
+		sourceColumn: QuotingAgentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 219c32b8-c62e-4ad2-bedd-86aee8fdf3ab
+		summarizeBy: count
+		sourceColumn: LocationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PropertyProfileKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f2c4908-053c-4f11-8581-1ef27588ce9b
+		summarizeBy: none
+		sourceColumn: PropertyProfileKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column BuildingValue
+		dataType: double
+		lineageTag: b724460a-0341-4618-bf43-79d070a4fd07
+		summarizeBy: sum
+		sourceColumn: BuildingValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ContentsValue
+		dataType: double
+		lineageTag: 88f3dfe5-739b-420f-9ca6-47d803bb29fb
+		summarizeBy: sum
+		sourceColumn: ContentsValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SumInsured
+		dataType: double
+		lineageTag: 1a82f9e4-fda3-4ff1-ae14-9ce90bb8d586
+		summarizeBy: sum
+		sourceColumn: SumInsured
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PropertyAge
+		dataType: int64
+		formatString: 0
+		lineageTag: fdca663a-3513-4d11-873d-15d02f461aff
+		summarizeBy: sum
+		sourceColumn: PropertyAge
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumProperties
+		dataType: int64
+		formatString: 0
+		lineageTag: 61ebdf62-a074-4d53-b117-ad1636620167
+		summarizeBy: sum
+		sourceColumn: NumProperties
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumFloors
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ec3d9b2-44d7-4615-9086-5bfe5f2e257c
+		summarizeBy: sum
+		sourceColumn: NumFloors
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClaimsCount5Yr
+		dataType: int64
+		formatString: 0
+		lineageTag: 62c15d12-f719-48d1-b2c0-333f93b6489b
+		summarizeBy: sum
+		sourceColumn: ClaimsCount5Yr
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClaimsAmount5Yr
+		dataType: double
+		lineageTag: 0b602841-4d08-48be-a682-62ab79a43b35
+		summarizeBy: sum
+		sourceColumn: ClaimsAmount5Yr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RecentClaimIndicator
+		dataType: int64
+		formatString: 0
+		lineageTag: d49ceb3a-49e7-4483-be0e-578ea4a45642
+		summarizeBy: sum
+		sourceColumn: RecentClaimIndicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column FloodRiskFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: ee9b5c70-7dd3-43c4-8cce-52271d39667f
+		summarizeBy: sum
+		sourceColumn: FloodRiskFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column BushfireRiskFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 99a32268-0626-4ec0-bb99-44e1c6abf985
+		summarizeBy: sum
+		sourceColumn: BushfireRiskFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column TheftRiskFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 9828ae59-1b4d-47bf-af3a-e52e2f2c4a90
+		summarizeBy: sum
+		sourceColumn: TheftRiskFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column HighRiskLocationFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 61291a23-1069-4a64-b751-17a8e225952f
+		summarizeBy: sum
+		sourceColumn: HighRiskLocationFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column RiskScore
+		dataType: double
+		lineageTag: 5170989c-c527-4d59-8800-cc303c9c84ad
+		summarizeBy: sum
+		sourceColumn: RiskScore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RequestedCoverage
+		dataType: string
+		lineageTag: 5188bc33-a257-4aa9-a8a0-36d576f1c32f
+		summarizeBy: none
+		sourceColumn: RequestedCoverage
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssignedDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8e586015-2a48-4cec-b15f-6cd2a33657c1
+		summarizeBy: none
+		sourceColumn: AssignedDateTime
+
+		variation Variation
+			isDefault
+			relationship: c5148200-7902-4d3a-8988-d753a5406c64
+			defaultHierarchy: LocalDateTable_44d87264-1a2e-4fa9-9ae4-1c000f6336ed.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column RaterCompletedDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a6933525-7bfa-4d2a-9af6-e0d7fc4662ac
+		summarizeBy: none
+		sourceColumn: RaterCompletedDateTime
+
+		variation Variation
+			isDefault
+			relationship: 1a166500-ff4a-41f6-92fe-d2612980df3a
+			defaultHierarchy: LocalDateTable_7f198982-af0d-4a69-b840-63e0d3259253.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column RaterStatus
+		dataType: string
+		lineageTag: bbb4291f-d2cf-4540-869e-c5600ff0cf32
+		summarizeBy: none
+		sourceColumn: RaterStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProcessingDurationHours
+		dataType: double
+		lineageTag: 8de78dfd-1fa0-4b01-ab0b-2c696952a7ca
+		summarizeBy: sum
+		sourceColumn: ProcessingDurationHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReworkAtRaterFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: ffb9bf04-b8ef-4c15-a984-79b6940f5c68
+		summarizeBy: sum
+		sourceColumn: ReworkAtRaterFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuoteStatus = ```
+			
+			VAR _StatusID = 
+			    LOOKUPVALUE(
+			        FactBinding[StatusID], 
+			        FactBinding[QuoteID], 
+			        FactQuote[QuoteID]
+			    )
+			VAR _Category = 
+			    LOOKUPVALUE(
+			        DimStatus[StatusCategory], 
+			        DimStatus[StatusID], 
+			        _StatusID
+			    )
+			RETURN
+			    IF(
+			        ISBLANK(_Category),
+			        "Progress",
+			        _Category
+			    )
+			```
+		lineageTag: 17ca2e34-80fe-40e4-8a70-f6bb5968a45a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SumInsured Band' =
+			
+			SWITCH(
+			    TRUE(),
+			    FactQuote[SumInsured] < 500000, "Under $500K",
+			    FactQuote[SumInsured] < 1000000, "$500K–$1M",
+			    FactQuote[SumInsured] < 2000000, "$1M–$2M",
+			    FactQuote[SumInsured] < 5000000, "$2M–$5M",
+			    "$5M+"
+			)
+		lineageTag: b60dde1d-2521-46cb-b7f9-f3c9431a7449
+		summarizeBy: none
+		sortByColumn: 'SumInsured Band Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SumInsured Band Sort' =
+			
+			SWITCH(
+			    TRUE(),
+			    FactQuote[SumInsured] < 500000, 1,
+			    FactQuote[SumInsured] < 1000000, 2,
+			    FactQuote[SumInsured] < 2000000, 3,
+			    FactQuote[SumInsured] < 5000000, 4,
+			    5
+			)
+		formatString: 0
+		lineageTag: fc69ec3c-c7eb-4cb2-bcd9-31a2f8d2f1b7
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactQuote = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\DELL\OneDrive\Desktop\Insurnace Analytics Project\insurance_pbi_dataset\FactQuote.csv"), [Delimiter = ",", Columns = 27, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"QuoteID", type text}, {"ReceivedDateKey", Int64.Type}, {"ReceivedDateTime", type datetime}, {"BrokerID", type text}, {"QuotingAgentID", type text}, {"LocationKey", Int64.Type}, {"PropertyProfileKey", Int64.Type}, {"BuildingValue", type number}, {"ContentsValue", type number}, {"SumInsured", type number}, {"PropertyAge", Int64.Type}, {"NumProperties", Int64.Type}, {"NumFloors", Int64.Type}, {"ClaimsCount5Yr", Int64.Type}, {"ClaimsAmount5Yr", type number}, {"RecentClaimIndicator", Int64.Type}, {"FloodRiskFlag", Int64.Type}, {"BushfireRiskFlag", Int64.Type}, {"TheftRiskFlag", Int64.Type}, {"HighRiskLocationFlag", Int64.Type}, {"RiskScore", type number}, {"RequestedCoverage", type text}, {"AssignedDateTime", type datetime}, {"RaterCompletedDateTime", type datetime}, {"RaterStatus", type text}, {"ProcessingDurationHours", type number}, {"ReworkAtRaterFlag", Int64.Type}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed column type", {"QuoteID"}),
+				  #"Changed column type with locale" = Table.TransformColumnTypes(#"Removed Duplicates", {{"ReceivedDateTime", type text}}, "en-AU")
+				in
+				    #"Changed column type with locale"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,107 @@
+relationship 925f86dd-bd68-4656-a033-7dd0fe6ffa08
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.Date
+	toColumn: LocalDateTable_99de2982-2f96-40b3-94fe-dbe6f5defbb2.Date
+
+relationship c650991b-962d-4154-b4a9-6117ef8367a5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.MonthYear
+	toColumn: LocalDateTable_9b441cf6-3204-4f1e-83a6-2b9ae742dd15.Date
+
+relationship AutoDetected_db28934b-1b39-4da7-97ee-8fe49f706f3d
+	fromColumn: DimBroker.City
+	toColumn: DimLocation.City
+
+relationship c0bc21db-8d2a-4e79-9e02-f8eb2c103b5e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactBinding.BrokerAcceptanceDate
+	toColumn: LocalDateTable_384df3dc-d4b5-4243-adff-1b5b45bb5cf7.Date
+
+relationship 67793184-ba22-43ae-944c-06ea581af8ba
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactBinding.BindingDate
+	toColumn: LocalDateTable_d4d68c58-d3a1-415b-87f4-89cf2c987e3c.Date
+
+relationship 177e017e-aa82-48fd-9d2e-fe19697ea8db
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactQualityReview.ReviewDate
+	toColumn: LocalDateTable_e97d1a2e-9515-49fb-aca8-00c2a1bc7795.Date
+
+relationship c5148200-7902-4d3a-8988-d753a5406c64
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactQuote.AssignedDateTime
+	toColumn: LocalDateTable_44d87264-1a2e-4fa9-9ae4-1c000f6336ed.Date
+
+relationship 1a166500-ff4a-41f6-92fe-d2612980df3a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactQuote.RaterCompletedDateTime
+	toColumn: LocalDateTable_7f198982-af0d-4a69-b840-63e0d3259253.Date
+
+relationship AutoDetected_d34edc66-018a-46dc-8c2e-747f74b28c38
+	fromColumn: FactQuote.BrokerID
+	toColumn: DimBroker.BrokerID
+
+relationship AutoDetected_18517c0c-ebfd-405f-83da-c3467fb9200a
+	isActive: false
+	fromColumn: FactQuote.LocationKey
+	toColumn: DimLocation.LocationKey
+
+relationship AutoDetected_6557d36b-a678-4479-bb69-b7f349a82ccc
+	fromColumn: FactQuote.PropertyProfileKey
+	toColumn: DimProperty.PropertyProfileKey
+
+relationship ae9f13a9-631b-423c-9f28-7a41ea735474
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactUnderwriting.UnderwritingDate
+	toColumn: LocalDateTable_145f5f9b-881a-437c-b13d-2f474bb0a5e6.Date
+
+relationship ce1445f2-32cd-4063-8d18-497d4ff07623
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactUnderwriting.QSTBDate
+	toColumn: LocalDateTable_5e6a3161-7cc6-4871-9517-395b80f36839.Date
+
+relationship AutoDetected_d3767d45-8042-4b8f-94eb-8c66cd334030
+	fromColumn: FactBinding.StatusID
+	toColumn: DimStatus.StatusID
+
+relationship 367ff413-b9dd-f6fc-778d-4c61b9b85bea
+	fromColumn: FactQuote.ReceivedDateKey
+	toColumn: DimDate.DateKey
+
+relationship d3210222-4f27-c3fc-4c44-ffc00a8cb47d
+	fromColumn: FactQuote.QuotingAgentID
+	toColumn: DimEmployee.EmployeeID
+
+relationship a6347821-04b3-3aa3-18f7-e10f5f5ca0e5
+	fromColumn: FactUnderwriting.ReferralReasonID
+	toColumn: DimReferralReason.ReferralReasonID
+
+relationship 80d54d7f-bcc2-ca1f-e24c-f6ab2605d2e4
+	fromColumn: FactQualityReview.ErrorCategoryID
+	toColumn: DimErrorCategory.ErrorCategoryID
+
+relationship c988d4a2-d1e3-9047-8b2f-42a9cb45dde9
+	isActive: false
+	fromColumn: FactQualityReview.ReviewerID
+	toColumn: DimEmployee.EmployeeID
+
+relationship de715ae9-3e55-f169-53a7-2801ecd0f1fa
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: FactQuote.QuoteID
+	toColumn: FactBinding.QuoteID
+
+relationship 5cf8edc6-b884-1001-f861-bc910b40df92
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: FactUnderwriting.QuoteID
+	toColumn: FactQuote.QuoteID
+
+relationship efe1284f-2a05-0d31-223b-a458da282dac
+	fromColumn: FactQualityReview.QuoteID
+	toColumn: FactQuote.QuoteID
+
+relationship c874c1c3-3ab7-d606-7b7c-05e0a2d67e1d
+	fromColumn: FactUnderwriting.UnderwriterID
+	toColumn: DimUnderwriter.EmployeeID
+

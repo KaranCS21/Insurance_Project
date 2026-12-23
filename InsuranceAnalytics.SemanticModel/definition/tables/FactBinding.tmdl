@@ -1,0 +1,117 @@
+table FactBinding
+	lineageTag: 32f2321f-6087-4edb-8485-7b9bf9f61677
+
+	measure 'Total Bound Policies' = CALCULATE(COUNTROWS(FactBinding), FactBinding[BoundFlag]= True)
+		formatString: 0
+		lineageTag: edce6514-3d3b-4ad5-b7cc-01a690dc42e0
+
+	measure 'Total Bound Property' = SUM(FactBinding[PolicyPropertyCount])
+		formatString: 0
+		lineageTag: f6ce20ea-31d2-4209-b245-19907129c736
+
+	column BindingID
+		dataType: string
+		lineageTag: 320ba98b-72f6-43aa-8c1e-35d985af4764
+		summarizeBy: none
+		sourceColumn: BindingID
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuoteID
+		dataType: string
+		lineageTag: 4e306f0a-7b45-4d35-b58f-1801c6191ec0
+		summarizeBy: none
+		sourceColumn: QuoteID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatusID
+		dataType: string
+		lineageTag: da403237-c5d9-47b4-98c7-1b59a013c073
+		summarizeBy: none
+		sourceColumn: StatusID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BrokerAcceptanceDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 06bb7611-50cf-4ea5-bda9-cee2ebbb5915
+		summarizeBy: none
+		sourceColumn: BrokerAcceptanceDate
+
+		variation Variation
+			isDefault
+			relationship: c0bc21db-8d2a-4e79-9e02-f8eb2c103b5e
+			defaultHierarchy: LocalDateTable_384df3dc-d4b5-4243-adff-1b5b45bb5cf7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column BindingDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 234d07d7-6a76-4b4f-bb73-3633f4305d1c
+		summarizeBy: none
+		sourceColumn: BindingDate
+
+		variation Variation
+			isDefault
+			relationship: 67793184-ba22-43ae-944c-06ea581af8ba
+			defaultHierarchy: LocalDateTable_d4d68c58-d3a1-415b-87f4-89cf2c987e3c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column BoundFlag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 28a0fac5-4dc4-4000-b098-39ed331177d3
+		summarizeBy: none
+		sourceColumn: BoundFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinalPremium
+		dataType: double
+		lineageTag: 08faedde-34c6-4115-bb26-22625df3ddca
+		summarizeBy: sum
+		sourceColumn: FinalPremium
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PolicyPropertyCount
+		dataType: int64
+		formatString: 0
+		lineageTag: efac960a-5289-405d-a93d-97fdf95615fa
+		summarizeBy: sum
+		sourceColumn: PolicyPropertyCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column TurnaroundDaysQSTBtoOutcome
+		dataType: double
+		lineageTag: 53607cc1-2513-4fa1-8ab1-5acecbf14101
+		summarizeBy: sum
+		sourceColumn: TurnaroundDaysQSTBtoOutcome
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactBinding = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\DELL\OneDrive\Desktop\Insurnace Analytics Project\insurance_pbi_dataset\FactBinding.csv"), [Delimiter = ",", Columns = 9, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"BindingID", type text}, {"QuoteID", type text}, {"StatusID", type text}, {"BrokerAcceptanceDate", type date}, {"BindingDate", type date}, {"BoundFlag", type logical}, {"FinalPremium", type number}, {"PolicyPropertyCount", Int64.Type}, {"TurnaroundDaysQSTBtoOutcome", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

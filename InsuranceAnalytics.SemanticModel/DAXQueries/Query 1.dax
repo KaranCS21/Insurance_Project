@@ -1,0 +1,10 @@
+EVALUATE
+VAR min_date = EDATE(MAX(DimDate[Date]), -12)
+RETURN
+    DATESINPERIOD(
+        DimDate[Date],
+        min_date,
+        -12,
+        MONTH
+    )
+ORDER BY DimDate[Date] ASC

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU07",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Underwriting_Console5441197468554722.json",
+      "reportVersionAtImport": {
+        "visual": "2.14.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "australia.states.topo",
+          "path": "Shapemaps/australia.states.topo.json",
+          "type": "ShapeMap"
+        },
+        {
+          "name": "CY26SU07",
+          "path": "BaseThemes/CY26SU07.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "agreement_(2)2708691891428161.png",
+          "path": "agreement_(2)2708691891428161.png",
+          "type": "Image"
+        },
+        {
+          "name": "agreement_(3)33062199335421016.png",
+          "path": "agreement_(3)33062199335421016.png",
+          "type": "Image"
+        },
+        {
+          "name": "home_(1)10778627828015852.png",
+          "path": "home_(1)10778627828015852.png",
+          "type": "Image"
+        },
+        {
+          "name": "home_(2)3108914001980001.png",
+          "path": "home_(2)3108914001980001.png",
+          "type": "Image"
+        },
+        {
+          "name": "notes_(1)39886122562554926.png",
+          "path": "notes_(1)39886122562554926.png",
+          "type": "Image"
+        },
+        {
+          "name": "notes3755231681369553.png",
+          "path": "notes3755231681369553.png",
+          "type": "Image"
+        },
+        {
+          "name": "notes9278495522092551.png",
+          "path": "notes9278495522092551.png",
+          "type": "Image"
+        },
+        {
+          "name": "Underwriting_Console5441197468554722.json",
+          "path": "Underwriting_Console5441197468554722.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

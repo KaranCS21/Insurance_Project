@@ -1,0 +1,279 @@
+table 'Insight Panel measure'
+	lineageTag: 91dc15ec-ac62-4a58-b000-d41cc8bc17af
+
+	measure 'Insight Quotes Headline' =
+			
+			VAR _Change = [Total Quotes YoY]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_Change), "Quote-volume comparison unavailable",
+			    _Change > 0,
+			        "Total Quotes increased " & FORMAT(_Change, "0.0%"),
+			    _Change < 0,
+			        "Total Quotes decreased " & FORMAT(ABS(_Change), "0.0%"),
+			    "Total Quotes remained stable"
+			)
+		lineageTag: c340e20f-7cf2-4c75-af2e-090ef0904fde
+
+	measure 'Insight Quotes Detail' =
+			
+			"Quote volume moved from "
+			    & FORMAT(DIVIDE([Total Quotes Previous 12M], 1000), "0.0")
+			    & "K to "
+			    & FORMAT(DIVIDE([Total Quotes Current 12M], 1000), "0.0")
+			    & "K in the latest 12-month comparison."
+		lineageTag: 5bf6977f-0e34-40d3-9864-2a7762822b93
+
+	measure 'Insight Quotes Icon' =
+			
+			SWITCH(
+			    TRUE(),
+			    [Total Quotes YoY] > 0, UNICHAR(8593),
+			    [Total Quotes YoY] < 0, UNICHAR(8595),
+			    UNICHAR(8212)
+			)
+		lineageTag: f8afd770-6c8e-4e0d-a93f-bd84488c8743
+
+	measure 'Insight Ouotes Icon color' = ```
+			
+			var _change = [Total Quotes YoY]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_change),"#64748B",
+			    _change > 0, "#1B7A4D",
+			    _change <0, "#B3261E",
+			    "#64748B"
+			)
+			
+			```
+		lineageTag: 4fb35cf4-8edb-4bb7-aa37-3d9469fb5784
+
+	measure 'Insight Premium Headline' =
+			
+			VAR _Change = [Total Premium YoY]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_Change), "Premium comparison unavailable",
+			    _Change > 0,
+			        "Total Premium increased " & FORMAT(_Change, "0.0%"),
+			    _Change < 0,
+			        "Total Premium decreased " & FORMAT(ABS(_Change), "0.0%"),
+			    "Total Premium remained stable"
+			)
+		lineageTag: 3ea23328-ab2e-4ae7-8b88-a7ae8f2aefdd
+
+	measure 'Insight Premium Detail' =
+			
+			"Quoted premium moved from $"
+			    & FORMAT(DIVIDE([Total Premium Previous 12M], 1000000), "0.0")
+			    & "M to $"
+			    & FORMAT(DIVIDE([Total Premium Current 12M], 1000000), "0.0")
+			    & "M."
+		lineageTag: e6c8d9fb-d7a2-432c-9c75-6fd168783c61
+
+	measure 'Insight Premium Icon' =
+			
+			SWITCH(
+			    TRUE(),
+			    [Total Premium YoY] > 0, UNICHAR(8593),
+			    [Total Premium YoY] < 0, UNICHAR(8595),
+			    UNICHAR(8212)
+			)
+		lineageTag: 68ca90b0-137e-4c55-9b01-784191ad8915
+
+	measure 'Insight Premiun Icon color' = ```
+			
+			var _change = [Total Premium YoY]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_change),"#64748B",
+			    _change > 0, "#1B7A4D",
+			    _change <0, "#B3261E",
+			    "#64748B"
+			)
+			
+			```
+		lineageTag: 1f13deee-691b-4078-a110-2418667f3a8c
+
+	measure 'Insight Binding Headline' =
+			
+			VAR _Change = [Binding Rate Change pp]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_Change), "Binding Rate comparison unavailable",
+			    _Change > 0.2,
+			        "Binding Rate improved " & FORMAT(_Change, "0.0") & " pp",
+			    _Change < -0.2,
+			        "Binding Rate decreased " & FORMAT(ABS(_Change), "0.0") & " pp",
+			    "Binding Rate remained broadly stable"
+			)
+		lineageTag: 85d92355-cb2f-46cc-9fd1-feb2df18f879
+
+	measure 'Insight Binding Detail' =
+			
+			"Binding Rate moved from "
+			    & FORMAT([Binding Rate Previous 12M], "0.0%")
+			    & " to "
+			    & FORMAT([Binding Rate Current 12M], "0.0%")
+			    & "."
+		lineageTag: 946a8e9d-0041-4b96-8e30-81717589e6f2
+
+	measure 'Insight Binding Icon' =
+			
+			SWITCH(
+			    TRUE(),
+			    [Binding Rate Change pp] > 0, UNICHAR(8593),
+			    [Binding Rate Change pp] < 0, UNICHAR(8595),
+			    UNICHAR(8212)
+			)
+		lineageTag: 8e628026-b46b-4bc6-a336-3ad67039794c
+
+	measure 'Insight Binding Icon color' = ```
+			
+			var _change = [Binding Rate Change pp]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_change),"#64748B",
+			    _change > 0, "#1B7A4D",
+			    _change <0, "#B3261E",
+			    "#64748B"
+			)
+			
+			```
+		lineageTag: 22bc4e49-0aea-413a-b0bc-ca0a22811dff
+
+	measure 'Insight Referral Headline' =
+			
+			VAR _Change = [Referral Rate Change pp]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_Change), "Referral Rate comparison unavailable",
+			    ABS(_Change) < 0.2,
+			        "Referral Rate remained stable",
+			    "Referral Rate changed "
+			        & FORMAT(ABS(_Change), "0.0")
+			        & " pp"
+			)
+		lineageTag: 75c6d2b0-3d98-43c4-b6ae-250d58683571
+
+	measure 'Insight Referral Detail' =
+			
+			"Referral Rate moved from "
+			    & FORMAT([Referral Rate Previous 12M], "0.0%")
+			    & " to "
+			    & FORMAT([Referral Rate Current 12M], "0.0%")
+			    & "; direction is shown neutrally."
+		lineageTag: eaf5e3ed-d7cb-469e-8d10-af2a0d7eaaca
+
+	measure 'Insight Referral Rate Icon' = ```
+			
+			VAR _change = [Referral Rate Change pp]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_change), UNICHAR(8212),
+			        _change >= 1, UNICHAR(8593),
+			        _change <= -1, UNICHAR(8595),
+			        UNICHAR(8212)
+			    )
+			
+			```
+		lineageTag: cc7427e3-65bd-498d-b428-95cb70a2f715
+
+	measure 'Insight Referral Rate Icon color' = ```
+			
+			VAR _change = [Referral Rate Change pp]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_change), "#64748B",
+			        _change >= 1, "#1B7A4D",
+			        _change <= -1, "#B3261E",
+			        "#64748B"
+			    )
+			
+			```
+		lineageTag: 0096f698-80de-48fc-871b-f75f91528bf2
+
+	measure 'Insight FTR Headline' =
+			
+			VAR _Change = [First-Time-Right Change pp]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_Change), "First-Time-Right comparison unavailable",
+			    _Change > 0.2,
+			        "First-Time-Right improved "
+			            & FORMAT(_Change, "0.0")
+			            & " pp",
+			    _Change < -0.2,
+			        "First-Time-Right decreased "
+			            & FORMAT(ABS(_Change), "0.0")
+			            & " pp",
+			    "First-Time-Right remained stable"
+			)
+		lineageTag: 5d873bda-e5af-4649-b940-6febf12b07d9
+
+	measure 'Insight FTR Detail' =
+			
+			"First-Time-Right moved from "
+			    & FORMAT([First-Time-Right Previous 12M], "0.0%")
+			    & " to "
+			    & FORMAT([First-Time-Right Current 12M], "0.0%")
+			    & "."
+		lineageTag: abd9a4a7-a7e2-4aa6-8abb-b17acb196b7f
+
+	measure 'Insight First-Time-Right Icon' = ```
+			
+			VAR _change = [First-Time-Right Change pp] // or your exact FTR delta measure
+			RETURN 
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_change), UNICHAR(8212), // Neutral dash (—)
+			    _change >= 1,     UNICHAR(8593), // Up arrow (↑)
+			    _change <= -1,    UNICHAR(8595), // Down arrow (↓)
+			    UNICHAR(8212)                    // Neutral dash (—) for -1 < change < 1
+			)
+			```
+		lineageTag: 7d9d93d2-9f6f-4c43-b47b-7dfc72f72aec
+
+	measure 'Insight First-Time-Right Icon color' = ```
+			
+			VAR _change = [First-Time-Right Change pp]
+			RETURN 
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(_change), "#64748B", // Muted slate grey
+			    _change >= 1,     "#1B7A4D", // Green
+			    _change <= -1,    "#B3261E", // Red
+			    "#64748B"                    // Muted slate grey for neutral range
+			)
+			```
+		lineageTag: 6eeea21d-a502-4e13-af1e-9ef45c3f03fa
+
+	measure 'Latest Received' = MAX(FactQuote[ReceivedDateTime])
+		formatString: General Date
+		lineageTag: a696b59d-dd43-49b7-b3c6-de719da46844
+
+	column Column
+		formatString: 0
+		lineageTag: 595cb70c-256c-49c1-8602-1ba68126c6ad
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Insight Panel measure' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 69e91ac2bba24c249e65fa47be5da512
+

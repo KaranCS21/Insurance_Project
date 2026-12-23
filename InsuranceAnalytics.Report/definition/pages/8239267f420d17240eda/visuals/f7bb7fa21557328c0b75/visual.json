@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f7bb7fa21557328c0b75",
+  "position": {
+    "x": 20.750524607318216,
+    "y": 1538.9972417094343,
+    "z": 24000,
+    "height": 605.22363438011462,
+    "width": 1798.3787993009121,
+    "tabOrder": 25000
+  },
+  "visualGroup": {
+    "displayName": "Bottom BarChart",
+    "groupMode": "ScaleMode"
+  }
+}

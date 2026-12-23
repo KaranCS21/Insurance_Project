@@ -1,0 +1,59 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+/// Errors in queries that were loaded on 8/21/2026 10:29:10 AM.
+queryGroup 'Query Errors - 8/21/2026 10:29:10 AM'
+
+	annotation PBI_QueryGroupOrder = 0
+
+/// Errors in queries that were loaded on 9/3/2026 12:24:14 PM.
+queryGroup 'Query Errors - 9/3/2026 12:24:14 PM'
+
+	annotation PBI_QueryGroupOrder = 1
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Data_Dictionary","DimBroker","DimDate","DimEmployee","DimLocation","DimProperty","DimReferralReason","DimStatus","FactBinding","FactQualityReview","FactQuote","FactUnderwriting","DimErrorCategory","Errors in FactQuote","Unassigned Ref_table","Errors in FactQuote (2)","Measures_table","DimUnderwriter"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table DimBroker
+ref table DimDate
+ref table DateTableTemplate_ab1f7563-d2de-4b4f-b2ca-9ec0c29a389e
+ref table LocalDateTable_99de2982-2f96-40b3-94fe-dbe6f5defbb2
+ref table LocalDateTable_9b441cf6-3204-4f1e-83a6-2b9ae742dd15
+ref table DimEmployee
+ref table DimLocation
+ref table DimProperty
+ref table DimReferralReason
+ref table DimStatus
+ref table FactBinding
+ref table LocalDateTable_384df3dc-d4b5-4243-adff-1b5b45bb5cf7
+ref table LocalDateTable_d4d68c58-d3a1-415b-87f4-89cf2c987e3c
+ref table FactQualityReview
+ref table LocalDateTable_e97d1a2e-9515-49fb-aca8-00c2a1bc7795
+ref table FactQuote
+ref table LocalDateTable_44d87264-1a2e-4fa9-9ae4-1c000f6336ed
+ref table LocalDateTable_7f198982-af0d-4a69-b840-63e0d3259253
+ref table FactUnderwriting
+ref table LocalDateTable_145f5f9b-881a-437c-b13d-2f474bb0a5e6
+ref table LocalDateTable_5e6a3161-7cc6-4871-9517-395b80f36839
+ref table DimErrorCategory
+ref table Parameter
+ref table Measures_table
+ref table FunnelStage
+ref table 'Insight Panel measure'
+ref table 'Bar chart measures'
+ref table DimUnderwriter
+ref table Quote_Op_measures
+
+ref role Underwriter_RLS
+
+ref cultureInfo en-US
+

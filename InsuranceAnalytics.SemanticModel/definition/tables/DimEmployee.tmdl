@@ -1,0 +1,93 @@
+table DimEmployee
+	lineageTag: 1b1aefa0-fdbc-413e-bd3c-1924b8a65933
+
+	column EmployeeID
+		dataType: string
+		lineageTag: 8ab097f6-4efe-4dec-8087-a7d29581cd14
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeName
+		dataType: string
+		lineageTag: cc465c47-9a04-48bd-bc34-8eb90d2a3ae2
+		summarizeBy: none
+		sourceColumn: EmployeeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Role
+		dataType: string
+		lineageTag: ac82b39b-2a95-4fdb-846d-9435ee3458f5
+		summarizeBy: none
+		sourceColumn: Role
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		dataType: string
+		lineageTag: 7368a042-6fdb-48d2-86c5-5a1aa5f0df6b
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		lineageTag: 833cfc89-fbeb-43ac-b1d3-c888b934478e
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column JoiningDate
+		dataType: string
+		lineageTag: 0755db45-1a50-4657-8571-5906bc40f52f
+		summarizeBy: none
+		sourceColumn: JoiningDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExperienceLevel
+		dataType: string
+		lineageTag: 951b50b1-a950-4a16-b24f-026fbe23b8b7
+		summarizeBy: none
+		sourceColumn: ExperienceLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActiveStatus
+		dataType: string
+		lineageTag: 16154ff6-b7a5-4388-9990-9b36f85ad857
+		summarizeBy: none
+		sourceColumn: ActiveStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: 289ad2eb-f418-4773-ac76-868472e9fd88
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimEmployee = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\DELL\OneDrive\Desktop\Insurnace Analytics Project\insurance_pbi_dataset\DimEmployee.csv"), [Delimiter = ",", Columns = 8, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"EmployeeID", type text}, {"EmployeeName", type text}, {"Role", type text}, {"Team", type text}, {"Location", type text}, {"JoiningDate", type date}, {"ExperienceLevel", type text}, {"ActiveStatus", type text}}),
+				    #"Appended Query" = Table.Combine({#"Changed column type", #"Unassigned Ref_table"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Appended Query",false,"Inactive",Replacer.ReplaceValue,{"ActiveStatus"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{{"ActiveStatus", type text}}),
+				  #"Added custom" = Table.TransformColumnTypes(Table.AddColumn(#"Changed Type", "Email", each Text.Lower(Text.Replace([EmployeeName], " ", ".")) & "." & Text.Lower([EmployeeID]) & "@insurancecorp.com"), {{"Email", type text}})
+				in
+				  #"Added custom"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

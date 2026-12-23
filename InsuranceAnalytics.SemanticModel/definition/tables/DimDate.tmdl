@@ -1,0 +1,168 @@
+table DimDate
+	lineageTag: 863a0b48-42b3-46ed-86bf-a06c0942dc1f
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: c61bd8b0-87df-4230-ac79-3c5520dfd8cf
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 99ebd39e-e0d6-45a2-8eff-b1d5bd726819
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 925f86dd-bd68-4656-a033-7dd0fe6ffa08
+			defaultHierarchy: LocalDateTable_99de2982-2f96-40b3-94fe-dbe6f5defbb2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 731ea3e6-af4e-4ad8-8cf9-13c009016766
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: 6bc50447-a2d5-4965-826e-fc8c5b7bc9f2
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: aeddfe0b-bd64-4ce9-817f-9682922c0599
+		summarizeBy: sum
+		sourceColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: a8aeecde-b0f2-4fa8-b926-a608e02bde00
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNumber
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2c88fce9-4044-4e3e-aaf2-96a3878cfd50
+		summarizeBy: none
+		sourceColumn: MonthYear
+
+		variation Variation
+			isDefault
+			relationship: c650991b-962d-4154-b4a9-6117ef8367a5
+			defaultHierarchy: LocalDateTable_9b441cf6-3204-4f1e-83a6-2b9ae742dd15.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column WeekOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d50b43b-2d04-4f48-a353-144e4d1a9b40
+		summarizeBy: sum
+		sourceColumn: WeekOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: e4738734-4d99-4d3e-9c20-1ada5922e34e
+		summarizeBy: sum
+		sourceColumn: DayOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayName
+		dataType: string
+		lineageTag: 053f7897-20a0-498c-9b12-6e142b72fff2
+		summarizeBy: none
+		sourceColumn: DayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d3525b3c-f97e-4adb-9f95-45add30fbc7f
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinancialYear
+		dataType: string
+		lineageTag: 06100928-8a16-4112-9c83-34f07b8e6c4f
+		summarizeBy: none
+		sourceColumn: FinancialYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodGroup =
+			
+			IF(
+			    DimDate[Date] >= DATE(2024,6,1) && DimDate[Date] <= DATE(2025,5,31),
+			    "Year 1",
+			    "Year 2"
+			)
+		lineageTag: 96241980-f5d9-4cfc-87d0-379b88831e07
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name' =
+			
+			FORMAT(DimDate[Date], "MMM")
+		lineageTag: c8a26d6d-bcc0-430c-bc1b-5a6b014d3bb3
+		summarizeBy: none
+		sortByColumn: 'Month Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Sort' =
+			
+			MOD(MONTH(DimDate[Date]) - 6, 12) + 1
+		formatString: 0
+		lineageTag: eaf64d0d-4205-423d-bc8d-d1fb982cd70e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\DELL\OneDrive\Desktop\Insurnace Analytics Project\insurance_pbi_dataset\DimDate.csv"), [Delimiter = ",", Columns = 12, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"DateKey", Int64.Type}, {"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"MonthNumber", Int64.Type}, {"MonthName", type text}, {"MonthYear", type date}, {"WeekOfYear", Int64.Type}, {"DayOfWeek", Int64.Type}, {"DayName", type text}, {"IsWeekend", type logical}, {"FinancialYear", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

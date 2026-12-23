@@ -1,0 +1,98 @@
+table Quote_Op_measures
+	lineageTag: cdbbf0ef-d1d4-4702-9bb4-fe1e8b4bad4d
+
+	measure 'Avg Quotes per Month' =
+			
+			DIVIDE(
+			    [Total Quotes],
+			    DISTINCTCOUNT(DimDate[MonthYear])
+			)
+		lineageTag: 81924e2a-27b3-411f-bce5-1c30a8594e32
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Active Brokers' =
+			
+			COUNTROWS(
+			    FILTER(
+			        VALUES(FactQuote[BrokerID]),
+			        NOT ISBLANK(FactQuote[BrokerID])
+			    )
+			)
+		formatString: 0
+		lineageTag: b74f9627-97f0-4804-bac4-5acc4d59703d
+
+	measure 'Regional Share %' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        [Total Quotes],
+			        DimLocation[Region] = "Regional"
+			    ),
+			    [Total Quotes]
+			)
+		lineageTag: 3e7f1b71-cf5c-4b05-bd06-4864f5388b33
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Rater Completion %' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        [Total Quotes],
+			        FactQuote[RaterStatus] = "Completed"
+			    ),
+			    [Total Quotes]
+			)
+		lineageTag: f661bb01-7017-4ccc-abd3-aa34bee06464
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Abandoned %' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        [Total Quotes],
+			        FactQuote[RaterStatus] = "Abandoned"
+			    ),
+			    [Total Quotes]
+			)
+		lineageTag: fd0c123e-fcc4-421b-8c67-f53d5326c0d3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Duplicate %' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        [Total Quotes],
+			        FactQuote[RaterStatus] = "Duplicate"
+			    ),
+			    [Total Quotes]
+			)
+		lineageTag: 09232c78-2c8c-4be6-b38f-062b1a012137
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Rater Breakdown Subtitle' = ```
+			
+			"Abandoned " & FORMAT([Abandoned %], "0.0%") & 
+			" · Duplicate " & FORMAT([Duplicate %], "0.0%")
+			```
+		lineageTag: 0ed076f7-37d0-4933-90e2-61de6fab2b81
+
+	column Column
+		formatString: 0
+		lineageTag: 6cc63a25-83ac-47a8-87be-eaf68420c369
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Quote_Op_measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 93bb21975ceb4d28a644e4fe247857e8
+

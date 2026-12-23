@@ -1,0 +1,96 @@
+table DimProperty
+	lineageTag: 527d6117-0dcc-44b5-8d52-5aad333ae5cb
+
+	measure Residential = CALCULATE([Total Quotes], DimProperty[Classification] = "Residential")
+		formatString: 0
+		lineageTag: 9346ff3e-ace7-459e-af8e-f2836587d14f
+
+	measure Commercial = CALCULATE([Total Quotes], DimProperty[Classification] = "Commercial")
+		formatString: 0
+		lineageTag: a14e6e09-306c-4289-ba8e-ff796ba96eaf
+
+	measure 'Top Property Type Bar Color' = ```
+			
+			VAR _CurrentRank = 
+			    RANKX(
+			        ALLSELECTED(DimProperty[PropertyType]), 
+			        [Total Premium], 
+			        , 
+			        DESC, 
+			        DENSE
+			    )
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        _CurrentRank = 1, "#B8860B",  // Accent gold for the top property type
+			        "#2C4D6F"                    // Corporate slate navy for ranks 2 to 5
+			    )
+			```
+		lineageTag: e62f3d22-bb03-4f4a-b6eb-3f4d2e084d3c
+
+	measure 'Month Name' =
+			
+			FORMAT(, "MMM")
+		lineageTag: 030fff53-66ab-4f9f-b5c0-0f04a47f2214
+
+	column PropertyProfileKey
+		dataType: int64
+		formatString: 0
+		lineageTag: b96f637f-c8e6-43bf-a45f-21f250456210
+		summarizeBy: none
+		sourceColumn: PropertyProfileKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classification
+		dataType: string
+		lineageTag: 7900f550-ff1d-413f-8045-02da67c9e0cd
+		summarizeBy: none
+		sourceColumn: Classification
+
+		annotation SummarizationSetBy = Automatic
+
+	column PropertyType
+		dataType: string
+		lineageTag: 1a1e9261-f4e9-46c4-ba4d-e94608f28593
+		summarizeBy: none
+		sourceColumn: PropertyType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConstructionType
+		dataType: string
+		lineageTag: 98d9e68f-af88-40bb-a1da-f7f73b48ec30
+		summarizeBy: none
+		sourceColumn: ConstructionType
+
+		annotation SummarizationSetBy = Automatic
+
+	column OccupancyType
+		dataType: string
+		lineageTag: 76563240-6112-4ba2-83be-9a3d93e02730
+		summarizeBy: none
+		sourceColumn: OccupancyType
+
+		annotation SummarizationSetBy = Automatic
+
+	column RatingFactorTier
+		dataType: string
+		lineageTag: 599df232-4c6b-408c-9568-0b91d1d1783e
+		summarizeBy: none
+		sourceColumn: RatingFactorTier
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProperty = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\DELL\OneDrive\Desktop\Insurnace Analytics Project\insurance_pbi_dataset\DimProperty.csv"), [Delimiter = ",", Columns = 6, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"PropertyProfileKey", Int64.Type}, {"Classification", type text}, {"PropertyType", type text}, {"ConstructionType", type text}, {"OccupancyType", type text}, {"RatingFactorTier", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,41 @@
+table DimStatus
+	lineageTag: 88c5a1d4-15bb-4ae9-ab52-cb89966f0be6
+
+	column StatusID
+		dataType: string
+		lineageTag: ae3927bb-010f-48ad-ae73-bd43f685b132
+		summarizeBy: none
+		sourceColumn: StatusID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatusName
+		dataType: string
+		lineageTag: 9013282c-20fe-462e-a2af-15be0ab333e1
+		summarizeBy: none
+		sourceColumn: StatusName
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatusCategory
+		dataType: string
+		lineageTag: 58148121-b49e-4b50-aad7-b294fc2423a4
+		summarizeBy: none
+		sourceColumn: StatusCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimStatus = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\DELL\OneDrive\Desktop\Insurnace Analytics Project\insurance_pbi_dataset\DimStatus.csv"), [Delimiter = ",", Columns = 3, QuoteStyle = QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"StatusID", type text}, {"StatusName", type text}, {"StatusCategory", type text}})
+				in
+				  #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

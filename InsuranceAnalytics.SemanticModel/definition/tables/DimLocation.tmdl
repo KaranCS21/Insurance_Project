@@ -1,0 +1,92 @@
+table DimLocation
+	lineageTag: 5b35f3e3-c296-4403-8cef-a2019e7fab76
+
+	column LocationKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d2cdc34-8355-4a19-aaed-33f60e54d94c
+		summarizeBy: none
+		sourceColumn: LocationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: e58c1e79-33c7-46fc-b397-502fa70f01dc
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: c81d02d3-748e-4010-b866-2532bc0be27f
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: c2c69789-0c3f-42d3-85e7-0e9ee07823ea
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column FloodRiskBaseline
+		dataType: string
+		lineageTag: b82cbda1-dae1-4d6a-929d-2d3fd4e55dde
+		summarizeBy: none
+		sourceColumn: FloodRiskBaseline
+
+		annotation SummarizationSetBy = Automatic
+
+	column BushfireRiskBaseline
+		dataType: string
+		lineageTag: 6cafc477-7704-476a-8008-bb71ad24b754
+		summarizeBy: none
+		sourceColumn: BushfireRiskBaseline
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State Full Name' =
+			
+			SWITCH(
+			    DimLocation[State],
+			    "NSW", "New South Wales",
+			    "VIC", "Victoria",
+			    "QLD", "Queensland",
+			    "WA", "Western Australia",
+			    "SA", "South Australia",
+			    "NT", "Northern Territory",
+			    "ACT", "Australian Capital Territory",
+			    "TAS", "Tasmania",
+			    BLANK()
+			)
+		lineageTag: d1b4df5b-e5ca-4943-8742-585d23429095
+		dataCategory: StateOrProvince
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country = "Australia"
+		lineageTag: 4eed2ecd-9129-4980-b934-479ed9d4d32e
+		dataCategory: Country
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimLocation = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\DELL\OneDrive\Desktop\Insurnace Analytics Project\insurance_pbi_dataset\DimLocation.csv"), [Delimiter = ",", Columns = 6, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"LocationKey", Int64.Type}, {"State", type text}, {"City", type text}, {"Region", type text}, {"FloodRiskBaseline", type text}, {"BushfireRiskBaseline", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,72 @@
+expression Data_Dictionary =
+		let
+		  Source = Csv.Document(File.Contents("C:\Users\DELL\OneDrive\Desktop\Insurnace Analytics Project\insurance_pbi_dataset\Data_Dictionary.csv"), [Delimiter = ",", Columns = 5, QuoteStyle = QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Table", type text}, {"Column", type text}, {"DataType", type text}, {"Description", type text}, {"BusinessMeaning", type text}})
+		in
+		  #"Changed Type"
+	lineageTag: e910e8b0-a0c9-4c48-aa6e-0d68e02f3ff2
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Errors in FactQuote' =
+		let
+		Source = FactQuote,
+		  #"Detected Type Mismatches" = let
+		    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Source, Table.ColumnsOfType(Source, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),
+		    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),
+		    fieldNames = Record.FieldNames(recordTypeFields),
+		    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),
+		    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = "The type of the value does not match the type of the column.", Detail = v], fieldTypes{i}})
+		in
+		    Table.TransformColumns(Source, pairs),
+		  #"Added Index" = Table.AddIndexColumn(#"Detected Type Mismatches", "Row Number" ,1),
+		  #"Kept Errors" = Table.SelectRowsWithErrors(#"Added Index", {"QuoteID", "ReceivedDateKey", "ReceivedDateTime", "BrokerID", "QuotingAgentID", "LocationKey", "PropertyProfileKey", "BuildingValue", "ContentsValue", "SumInsured", "PropertyAge", "NumProperties", "NumFloors", "ClaimsCount5Yr", "ClaimsAmount5Yr", "RecentClaimIndicator", "FloodRiskFlag", "BushfireRiskFlag", "TheftRiskFlag", "HighRiskLocationFlag", "RiskScore", "RequestedCoverage", "AssignedDateTime", "RaterCompletedDateTime", "RaterStatus", "ProcessingDurationHours", "ReworkAtRaterFlag"})
+		in
+		    #"Kept Errors"
+	lineageTag: dd5b702f-5998-4650-8fc2-d9d53fe1172a
+	queryGroup: 'Query Errors - 8/21/2026 10:29:10 AM'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Unassigned Ref_table' =
+		let
+		  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("dYzNCsIwEIRfJeRc6DMEWkEJBa2eQg5LHUogP8Wkxb69GxAFQVh29pth1hjZh8WnHTh2svnAQAGMl+SrXEGBRaeJikuRz1Ny0cW5o1Lz/rng4RAnaGzw7KipuA1jobJmaRsjb5FydnPEndMviFaMey4I4rxirb/e2Io/jV/gGVrF+6D02EtrXw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t, Column2 = _t, Column3 = _t, Column4 = _t, Column5 = _t, Column6 = _t, Column7 = _t, Column8 = _t]),
+		  #"Changed column type" = Table.TransformColumnTypes(Source, {{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type text}}),
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Changed column type", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"EmployeeID", type text}, {"EmployeeName", type text}, {"Role", type text}, {"Team", type text}, {"Location", type text}, {"JoiningDate", type text}, {"ExperienceLevel", type text}, {"ActiveStatus", type logical}})
+		in
+		  #"Changed Type"
+	lineageTag: dd2ecfc3-fd1c-4e60-9e7e-07a18b04c8fc
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Errors in FactQuote (2)' =
+		let
+		Source = FactQuote,
+		  #"Detected Type Mismatches" = let
+		    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Source, Table.ColumnsOfType(Source, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),
+		    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),
+		    fieldNames = Record.FieldNames(recordTypeFields),
+		    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),
+		    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = "The type of the value does not match the type of the column.", Detail = v], fieldTypes{i}})
+		in
+		    Table.TransformColumns(Source, pairs),
+		  #"Added Index" = Table.AddIndexColumn(#"Detected Type Mismatches", "Row Number" ,1),
+		  #"Kept Errors" = Table.SelectRowsWithErrors(#"Added Index", {"QuoteID", "ReceivedDateKey", "ReceivedDateTime", "BrokerID", "QuotingAgentID", "LocationKey", "PropertyProfileKey", "BuildingValue", "ContentsValue", "SumInsured", "PropertyAge", "NumProperties", "NumFloors", "ClaimsCount5Yr", "ClaimsAmount5Yr", "RecentClaimIndicator", "FloodRiskFlag", "BushfireRiskFlag", "TheftRiskFlag", "HighRiskLocationFlag", "RiskScore", "RequestedCoverage", "AssignedDateTime", "RaterCompletedDateTime", "RaterStatus", "ProcessingDurationHours", "ReworkAtRaterFlag"}),
+		  #"Reordered Columns" = Table.ReorderColumns(#"Kept Errors", {"Row Number", "QuoteID", "ReceivedDateKey", "ReceivedDateTime", "BrokerID", "QuotingAgentID", "LocationKey", "PropertyProfileKey", "BuildingValue", "ContentsValue", "SumInsured", "PropertyAge", "NumProperties", "NumFloors", "ClaimsCount5Yr", "ClaimsAmount5Yr", "RecentClaimIndicator", "FloodRiskFlag", "BushfireRiskFlag", "TheftRiskFlag", "HighRiskLocationFlag", "RiskScore", "RequestedCoverage", "AssignedDateTime", "RaterCompletedDateTime", "RaterStatus", "ProcessingDurationHours", "ReworkAtRaterFlag"})
+		in
+		  #"Reordered Columns"
+	lineageTag: 9d5c9679-abe8-47ba-bf42-fad3f4d97b88
+	queryGroup: 'Query Errors - 9/3/2026 12:24:14 PM'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

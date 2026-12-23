@@ -1,0 +1,41 @@
+table DimErrorCategory
+	lineageTag: ed3f71aa-624e-49f4-abcd-77dc54fe4af5
+
+	column ErrorCategoryID
+		dataType: string
+		lineageTag: 1a414e45-5481-4bfa-99ff-bdbe15cc43f8
+		summarizeBy: none
+		sourceColumn: ErrorCategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ErrorCategoryName
+		dataType: string
+		lineageTag: 0721adb9-2b36-4d50-8476-c543cc1acc66
+		summarizeBy: none
+		sourceColumn: ErrorCategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TypicalSeverity
+		dataType: string
+		lineageTag: c8edaedd-49fa-491b-80b2-64a2fbcc025f
+		summarizeBy: none
+		sourceColumn: TypicalSeverity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimErrorCategory = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\DELL\OneDrive\Desktop\Insurnace Analytics Project\insurance_pbi_dataset\DimErrorCategory.csv"), [Delimiter = ",", Columns = 3, QuoteStyle = QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ErrorCategoryID", type text}, {"ErrorCategoryName", type text}, {"TypicalSeverity", type text}})
+				in
+				  #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

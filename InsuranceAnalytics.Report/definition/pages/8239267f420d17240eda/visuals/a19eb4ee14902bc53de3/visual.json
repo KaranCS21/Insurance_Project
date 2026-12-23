@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a19eb4ee14902bc53de3",
+  "position": {
+    "x": 3256,
+    "y": 958,
+    "z": 18000,
+    "height": 550,
+    "width": 570,
+    "tabOrder": 21000
+  },
+  "visualGroup": {
+    "displayName": "Insight Panel",
+    "groupMode": "ScaleMode"
+  }
+}
